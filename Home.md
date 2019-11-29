@@ -22,3 +22,42 @@ As this is a delegate we can't invoke it from outside this class. To resolve thi
       NoArgumentEvent?.Invoke();
  }`
 
+### 2. Invoke it from somewhere
+We invoke this event from anywhere using
+
+`GameEvents.OnNoArgumentEvent();`
+
+### 3. Add listener for this event
+We add listener for this event on as many classes as we want. This essentially creates response of different scripts due to something happening
+
+First, We create a function with the response on any class we want. The signature of the event must match with the response function. As this event doesn't have any parameter, the response function won't have any
+
+`private void OnNoArgumentEventListener()`
+
+`{`
+
+`     Debug.Log("NoArgument Event Received from class " + this.name + " . Data received: No data");`
+
+`}`
+
+Last thing to do is Register this function to the event on Enable and Unregister on disable
+
+Register: 
+
+`GameEvents.NoArgumentEvent += OnNoArgumentEventListener;`
+
+Unregister: 
+
+`GameEvents.NoArgumentEvent -= OnNoArgumentEventListener;`
+
+Don't forget to Unregister to avoid memory leaks
+
+## More
+In the GameEvents.cs script there are examples on how to create Events with parameters. The main process is same with minor alterations.
+
+## Information
+C# events beat UnityEvent for each number of arguments. The gap widens as more args are dispatched to the listeners. In the best case, UnityEvent takes 2.25x longer than C# events but in the worst case it takes almost 40x longer!
+
+In conclusion, UnityEvent creates less garbage than C# events if you add more than two listeners to it, but creates more garbage otherwise. It creates garbage when dispatched (Update: the first time) where C# events do not. And it’s at least twice as slow as C# events. There doesn’t seem to be a compelling case to use it
+
+Check [this link](https://jacksondunstan.com/articles/3335) for further study
